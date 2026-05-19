@@ -43,16 +43,16 @@ namespace aulaframework185.Controllers
 
             return Ok(contato);
         }
-        [HttpGet("obter por nome")]
-        public IActionResult ObterPorNome(string nome)
-        {
-            var contatos = _context.Contatos.Where(x => x.Nome.Contains(nome)).ToList();
+       [HttpGet("obter-por-nome")] // Trocado os espaços por hífens
+public IActionResult ObterPorNome(string nome)
+{
+    var contatos = _context.Contatos.Where(x => x.Nome.Contains(nome)).ToList();
 
-            if (contatos.Count == 0)
-                return NotFound();
+    if (contatos.Count == 0)
+        return NotFound();
 
-            return Ok(contatos);
-        }	
+    return Ok(contatos);
+}
         [HttpPut("{id}")]
         public IActionResult Atualizar(int id, Contato contatoAtualizado)
         {
@@ -64,6 +64,7 @@ namespace aulaframework185.Controllers
             contato.Nome = contatoAtualizado.Nome;
             contato.Telefone = contatoAtualizado.Telefone;
             contato.Ativo = contatoAtualizado.Ativo;
+            _context.Contatos.Update(contato);
 
             _context.SaveChanges();
 
